@@ -101,10 +101,15 @@ def voice_ask(transcript, d, c, lang, speak_answer):
 def kb():
     y, n = counts()
     from backend.database import ndvi_count
-    return (f"SQLite yield records: {y}\nAdvisory chunks: {n}\nNDVI observations: {ndvi_count()}\n\n"
-            "Loaded APY source: Telangana, 32 districts, 2018–19 to 2022–23 (160 district-year records).\n"
-            "Coverage is Whole Year / All Crops aggregate: this source does not contain crop-wise values.\n\n"
-            "Add permitted CSV/PDF sources to data/raw and run python ingest.py.")
+    nd = ndvi_count()
+    yield_note = ("Loaded structured yield records. Check source coverage and units before interpretation."
+                  if y else "No yield records are loaded. Add a permitted APY CSV to data/raw/yield/ and run python ingest.py.")
+    advisory_note = ("Advisory passages are indexed. Check publication dates before using recommendations."
+                     if n else "No advisory PDFs are indexed. Add a permitted advisory PDF to data/raw/advisories/ and run python ingest.py.")
+    ndvi_note = ("NDVI observations are loaded; document the data provenance."
+                 if nd else "No NDVI observations are loaded. Add a permitted, provenance-documented NDVI CSV to data/raw/ndvi/ and run python ingest.py.")
+    return (f"SQLite yield records: {y}\\nAdvisory chunks: {n}\\nNDVI observations: {nd}\\n\\n"
+            + yield_note + "\\n" + advisory_note + "\\n" + ndvi_note)
 
 def _query_year_bounds(question):
     years = [int(x) for x in re.findall(r"(?<!\d)(20\d{2})(?!\d)", str(question or ""))]
