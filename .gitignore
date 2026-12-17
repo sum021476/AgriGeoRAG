@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+index/*
+!index/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+research/results/*
+!research/results/.gitkeep
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
