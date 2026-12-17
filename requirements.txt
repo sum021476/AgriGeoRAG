@@ -1,0 +1,15 @@
+gradio>=5.0,<6.0
+google-genai>=1.0.0
+python-dotenv>=1.0.1
+sentence-transformers>=3.0.0
+faiss-cpu>=1.8.0
+rank-bm25>=0.2.2
+pandas>=2.1.0
+numpy>=1.26.0
+pypdf>=5.0.0
+sacrebleu>=2.4.0
+plotly>=5.24.0
+folium>=0.18.0
+pytest>=8.0.0
+gTTS>=2.5.0
+httpx>=0.27.0
