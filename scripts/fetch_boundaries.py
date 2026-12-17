@@ -5,7 +5,14 @@ The output is for research visualisation, not legal/cadastral use.
 """
 from pathlib import Path
 import json
+import sys
 import urllib.request
+
+# Make "python scripts/fetch_boundaries.py" work from the repository root.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from backend.config import BOUNDARY_DIR
 
 URL = "https://huggingface.co/datasets/ixrbhii/indian-shapefiles/resolve/main/STATES/TELANGANA/TELANGANA_DISTRICTS.geojson"
